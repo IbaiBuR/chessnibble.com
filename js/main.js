@@ -1,9 +1,13 @@
 import { Chess } from './chess.js';
 
 const MOVE_DELAY_MS = 500;
+const GAME_OVER_DELAY_MS = 3000; // time to read the result before a new game
 const FILES = 'abcdefgh';
 
 const boardEl = document.getElementById('board');
+const movesEl = document.querySelector('.moves');
+const moveListEl = document.getElementById('move-list');
+const resultEl = document.getElementById('result');
 const squares = {};
 
 // Build the 64 squares once; afterwards only the changed ones are touched.
@@ -31,14 +35,38 @@ function render() {
     });
 }
 
+// Move list: one <li> per full move, white and black moves as <span>s.
+function addMove(move) {
+    let li = moveListEl.lastElementChild;
+    if (move.color === 'w') {
+        li = document.createElement('li');
+        moveListEl.appendChild(li);
+    }
+    const span = document.createElement('span');
+    span.textContent = move.san;
+    li.appendChild(span);
+    movesEl.scrollTop = movesEl.scrollHeight;
+}
+
+function result() {
+    if (game.in_checkmate()) return game.turn() === 'w' ? '0-1' : '1-0';
+    return '½-½';
+}
+
 function step() {
     timer = null;
 
     if (game.game_over()) {
         game.reset();
+        moveListEl.replaceChildren();
+        resultEl.textContent = '';
     } else {
         const moves = game.moves();
-        game.move(moves[Math.floor(Math.random() * moves.length)]);
+        addMove(game.move(moves[Math.floor(Math.random() * moves.length)]));
+        if (game.game_over()) {
+            resultEl.textContent = result();
+            movesEl.scrollTop = movesEl.scrollHeight;
+        }
     }
 
     render();
@@ -46,7 +74,8 @@ function step() {
 }
 
 function schedule() {
-    if (!timer && !document.hidden) timer = setTimeout(step, MOVE_DELAY_MS);
+    const delay = game.game_over() ? GAME_OVER_DELAY_MS : MOVE_DELAY_MS;
+    if (!timer && !document.hidden) timer = setTimeout(step, delay);
 }
 
 // Stop playing while the tab is in the background.

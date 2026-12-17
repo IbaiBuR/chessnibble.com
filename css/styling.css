@@ -164,7 +164,46 @@ footer {
     color: var(--muted);
 }
 
-/* Wide screens: board stays centered, text goes to its right */
+/* Move list */
+
+.moves {
+    width: min(100%, 600px);
+    max-height: 9.5rem;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #4a4743 transparent;
+}
+
+.moves ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: move;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(18ch, 1fr));
+}
+
+.moves li {
+    counter-increment: move;
+    display: grid;
+    grid-template-columns: 4ch 7ch 7ch;
+}
+
+.moves li::before {
+    content: counter(move) ".";
+    color: var(--muted);
+}
+
+.result {
+    margin: 0.25rem 0 0;
+    font-weight: 700;
+}
+
+.result:empty {
+    display: none;
+}
+
+/* Wide screens: board stays centered, moves on its left, text on its right */
 @media (min-width: 1100px) {
     main {
         display: grid;
@@ -174,12 +213,31 @@ footer {
 
     .board {
         grid-column: 2;
+        grid-row: 1;
         width: min(600px, max(240px, calc(100vh - 9rem)));
         width: min(600px, max(240px, calc(100svh - 9rem)));
     }
 
+    .moves {
+        grid-column: 1;
+        grid-row: 1;
+        justify-self: end;
+        align-self: stretch;
+        width: 22ch;
+        max-height: none;
+        /* Don't let the list grow the row: it takes the board's height and scrolls */
+        contain: size;
+    }
+
+    .moves ol {
+        grid-template-columns: 1fr;
+    }
+
     .why {
+        grid-column: 3;
+        grid-row: 1;
         justify-self: start;
+        align-self: start;
         max-width: 38ch;
     }
 }
