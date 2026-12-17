@@ -1,109 +1,65 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>Chessnibble!</title>
-    <!-- Metadata Related -->
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Chessnibble!</title>
     <meta name="author" content="Ibai Burgos">
     <meta name="description" content="Chessnibble's main website">
-    <!-- Open Graph Tags -->
+    <meta name="theme-color" content="#262421">
+
+    <!-- Open Graph -->
     <meta property="og:title" content="Chessnibble!">
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://chessnibble.com" />
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://chessnibble.com/">
     <meta property="og:description" content="Chessnibble's main website">
-    <meta property="og:image" content="https://github.com/IbaiBuR/RChess/blob/main/img/icon.jpeg">
-    <!-- No more Metadata for now -->
-    <link rel="icon" type="image/png" href="/img/favicon.ico"/>
-    <link rel="stylesheet" href="css/chessboard-1.0.0.css">
+    <meta property="og:image" content="https://chessnibble.com/img/icon.jpeg">
+
+    <link rel="icon" type="image/png" href="/img/favicon.ico">
     <link rel="stylesheet" href="css/styling.css">
-    <script src="js/jquery.min.js"></script>
-    <script src="js/chessboard-1.0.0.js"></script>
-    <script src="https://kit.fontawesome.com/4319ce394e.js" crossorigin="anonymous"></script>
+
     <script async src="https://stats.chessnibble.com/script.js" data-website-id="b620265e-1a12-4a8b-a36b-b562b91037a1"></script>
-    <script type="module" src="js/chess.js"></script>
+    <script type="module" src="js/main.js"></script>
 </head>
 <body>
-    <div class="centerizer">
-        <h1>Chessnibble is finally <a href="https://chessnibble.com">here!</a></h1>
-    </div>
-    <div class="centerizer" style="display: flex">
-    <!-- Social networks! -->
-    <p>
-        <a href="https://github.com/IbaiBuR" style="margin-right: 8px;">
-            <i class="fa-brands fa-github" style="font-size: 28px;"></i>
-        </a>
+    <header>
+        <h1>Chessnibble</h1>
+        <nav class="links" aria-label="Profiles">
+            <a href="https://github.com/IbaiBuR" aria-label="GitHub" title="GitHub">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+            </a>
+            <a href="https://www.linkedin.com/in/ibai-burgos-sanchez" aria-label="LinkedIn" title="LinkedIn">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            </a>
+            <a href="https://lichess.org/@/nike22" aria-label="Lichess" title="Lichess">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.457 6.161a.237.237 0 0 0-.296.165c-.8 2.785 2.819 5.579 5.214 7.428.653.504 1.216.939 1.591 1.292 1.745 1.642 2.564 2.851 2.733 3.178a.24.24 0 0 0 .275.122c.047-.013 4.726-1.3 3.934-4.574a.257.257 0 0 0-.023-.06L18.204 3.407 18.93.295a.24.24 0 0 0-.262-.293c-1.7.201-3.115.435-4.5 1.425-4.844-.323-8.718.9-11.213 3.539C.334 7.737-.246 11.515.085 14.128c.763 5.655 5.191 8.631 9.081 9.532.993.229 1.974.34 2.923.34 3.344 0 6.297-1.381 7.946-3.85a.24.24 0 0 0-.372-.3c-3.411 3.527-9.002 4.134-13.296 1.444-4.485-2.81-6.202-8.41-3.91-12.749C4.741 4.221 8.801 2.362 13.888 3.31c.056.01.115 0 .165-.029l.335-.197c.926-.546 1.961-1.157 2.873-1.279l-.694 1.993a.243.243 0 0 0 .02.202l6.082 10.192c-.193 2.028-1.706 2.506-2.226 2.611-.287-.645-.814-1.364-2.306-2.803-.422-.407-1.21-.941-2.124-1.56-2.364-1.601-5.937-4.02-5.391-5.984a.239.239 0 0 0-.165-.295z"/></svg>
+            </a>
+            <a href="https://open.spotify.com/user/z6uezfb57wniuztdh0wmvdo9y" aria-label="Spotify" title="Spotify">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+            </a>
+        </nav>
+    </header>
 
-        <a href="https://twitter.com/IbaiBurgos" style="margin-right: 8px;">
-            <i class="fa-brands fa-twitter" style="font-size: 28px;"></i>
-        </a>
-
-        <a href="https://lichess.org/@/nike22" style="margin-right: 8px;">
-            <i class="fa-solid fa-chess-knight" style="font-size: 28px;"></i>
-        </a>
-
-        <a href="https://discordapp.com/users/#9535" style="margin-right: 8px;">
-            <i class="fa-brands fa-discord" style="font-size: 28px;"></i>
-        </a>
-
-        <a href="https://mastodon.online/@ibaibur" style="margin-right: 8px;">
-            <i class="fa-brands fa-mastodon" style="font-size: 28px;"></i>
-        </a>
-        <a href="https://open.spotify.com/user/z6uezfb57wniuztdh0wmvdo9y">
-            <i class="fa-brands fa-spotify" style="font-size: 28px;"></i>
-        </a>
-    </p>
-    </div>
-    <div id="myBoard">
+    <main>
         <!-- Completely random chess game -->
-        <script type="module">
-            import { Chess } from './js/chess.js'
-            var board = null
-            var game = new Chess()
+        <div id="board" class="board" role="img" aria-label="Chess board playing a random game"></div>
 
-            function makeRandomMove() {
-                var possibleMoves = game.moves()
+        <section class="why">
+            <h2>Why chessnibble?</h2>
+            <p>Well, since I was a child my two biggest hobbies have been computers and chess.</p>
+            <p>When I was going to buy the domain I wanted to find a name to combine both.</p>
+            <p>
+                Since <a href="https://who.is/whois/chessbits.com">chessbits.com</a> and
+                <a href="https://who.is/whois/chessbytes.com">chessbytes.com</a> were already bought
+                I thought about <a href="https://who.is/whois/chessnibble.com">chessnibble.com</a>.
+            </p>
+            <p>
+                The name stands for <a href="https://en.wikipedia.org/wiki/Chess">chess</a> +
+                <a href="https://en.wikipedia.org/wiki/Nibble">nibble</a>, and fits the initial idea perfectly.
+            </p>
+        </section>
+    </main>
 
-                if (game.game_over()) {
-                    game.reset();
-                    if (isScreenSizeLarge()) {
-                        board.start();
-                    }
-                    window.setTimeout(makeRandomMove, 500);
-                    return;
-                }
-
-                var randomIdx = Math.floor(Math.random() * possibleMoves.length)
-                game.move(possibleMoves[randomIdx])
-                if (isScreenSizeLarge()) {
-                    board.position(game.fen())
-                }
-
-                window.setTimeout(makeRandomMove, 500)
-            }
-
-            function isScreenSizeLarge() {
-                return window.innerWidth > 768;
-            }
-
-            if (isScreenSizeLarge()) {
-                board = Chessboard('myBoard', 'start')
-            }
-
-            window.setTimeout(makeRandomMove, 500)
-        </script>
-    </div>
-    <div class="why">
-        <h3>Why chessnibble?</h3>
-        <p>Well, since I was a child my two biggest hobbies <br>have  been computers and chess.</p>
-        <p>When I was going to buy the domain I wanted<br> to find a name to combine both.</p>
-        <p>Since <a href="https://who.is/whois/chessbits.com">chessbits.com</a> and <a href="https://who.is/whois/chessbytes.com">chessbytes.com</a> were<br>already bought I thought about<br><a href="https://who.is/whois/chessnibble.com">chessnibble.com.</a><br></p>
-        <p>The name stands for <b><a href="https://en.wikipedia.org/wiki/Chess">chess</a></b> + <b><a href="https://en.wikipedia.org/wiki/Nibble">nibble</a></b>, and fits<br>the initial idea perfectly.</p>
-    </div>
-    <footer style="font-size: 15px; font-family: monospace">
-        <b>
-            &copy;Chessnibble. All Rights Reserved
-        </b>
-    </footer>
+    <footer>&copy; Chessnibble. All Rights Reserved</footer>
 </body>
 </html>
